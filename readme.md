@@ -22,8 +22,8 @@
 
 | 系统版本        | 安装器链接                                                                   |
 | --------------- | ---------------------------------------------------------------------------- |
-| Windows 8/10/11 | [点击下载](https://dl.onlyax.com/坦克世界莱服汉化安装器_2_6_signed.exe)      |
-| Windows 7       | [点击下载](https://dl.onlyax.com/坦克世界莱服汉化安装器_2_6_signed_win7.exe) |
+| Windows 8/10/11 | [点击下载](https://dl.onlyax.com/坦克世界莱服汉化安装器_2_7_signed.exe)      |
+| Windows 7       | [点击下载](https://dl.onlyax.com/坦克世界莱服汉化安装器_2_7_signed_win7.exe) |
 
 ---
 
