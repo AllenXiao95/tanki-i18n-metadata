@@ -1,216 +1,163 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- ★★★  SEO  ★★★ -->
-  <title>坦克世界俄服汉化安装教程 - 一键安装 v1.45 最新版 | 支持 Win7 / Win10 | onlyax</title>
-  <meta name="description" content="2026 最新《坦克世界》俄服 (Lesta 版) 汉化安装工具，支持 Win10 / Win7，一键安装、完整中文、安全卸载，最新版本 v1.45。" />
+  <title>汉化安装指南 | 坦克世界俄服汉化安装器 - onlyax</title>
+  <meta name="description" content="查看坦克世界俄服正式服和公共测试服的中文补丁安装步骤、目录选择、常见问题与卸载说明。">
   <meta name="keywords"
-    content="坦克世界, 坦克世界俄服, World of Tanks, WoT RU, WoT Lesta, 汉化补丁, 中文补丁, 坦克世界 俄服 汉化, Lesta 服, 俄服 服安装器, 坦克世界 俄服 服下载, 汉化工具, 坦克世界中文语言包, 坦克世界俄服安装器, WoT 俄服 汉化教程, WoT 俄服 一键安装, 坦克世界 俄服 服客户端, 坦克世界 俄服 中文, worldoftanks 中文, 俄服 服客户端汉化, WoT 俄服 v1.45 补丁, 坦克世界 俄服 支持 Win7, 坦克世界更新后汉化, WoT 俄服 自动识别目录, world of tanks 俄服 patch, 坦克世界 俄服 启动器, world of tanks Lesta, WoT 俄服 下载慢, WoT 汉化失败, wot 中文安装失败解决, WoT 俄服 中文修复" />
+    content="坦克世界, 坦克世界俄服, World of Tanks, WoT RU, WoT Lesta, 汉化补丁, 中文补丁, 坦克世界 俄服 汉化, Lesta 服, 俄服 服安装器, 坦克世界 俄服 服下载, 汉化工具, 坦克世界中文语言包, 坦克世界俄服安装器, WoT 俄服 汉化教程, WoT 俄服 一键安装, 坦克世界 俄服 服客户端, 坦克世界 俄服 中文, worldoftanks 中文, 俄服 服客户端汉化, WoT 俄服 补丁, 坦克世界 俄服 支持 Win7, 坦克世界更新后汉化, WoT 俄服 自动识别目录, world of tanks 俄服 patch, 坦克世界 俄服 启动器, world of tanks Lesta, WoT 俄服 下载慢, WoT 汉化失败, wot 中文安装失败解决, WoT 俄服 中文修复" />
 
   <meta name="author" content="Allen.Xiao" />
-  <meta name="robots" content="guide, follow" />
+  <meta name="robots" content="index, follow" />
 
-  <!-- 添加 canonical 链接，防止重复内容 -->
   <link rel="canonical" href="https://tanki.onlyax.com/guide" />
 
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
   <link rel="me" href="https://github.com/AllenXiao95/tanki-i18n-metadata">
 
-  <!-- 移动端优化 -->
   <meta name="mobile-web-app-capable" content="yes" />
 
-  <link rel="stylesheet" href="guide.min.css" />
+  <link rel="preload" href="/static/installer-light.png" as="image" fetchpriority="high">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="/static/site.css?v=2.7-light">
 
-  <!-- 本页不使用自定义布局类，保持单列阅读体验。广告位将在正文中独立呈现。 -->
-
-  <!-- 图标 -->
-  <link rel="icon" href="static/app_icon.ico" />
-  <link rel="apple-touch-icon" href="static/app_icon.ico" />
+  <link rel="icon" href="/static/app_icon.ico" />
+  <link rel="apple-touch-icon" href="/static/app_icon.ico" />
+<noscript><style>.nav-toggle,.join,[data-open],[data-settings],.tools button,.quick-links button,.channels{display:none!important}#nav{display:flex;flex-wrap:wrap;gap:6px 18px;height:auto}#nav a,.tools>summary{font-size:14px;height:36px}.top{position:relative}.top-inner{height:auto;flex-wrap:wrap;padding-block:10px;gap:4px}.quick-links>a::before{display:none}.resources noscript{font-size:14px}.hero .quick-links{justify-content:flex-start}</style></noscript>
 </head>
-
-<body class="bg-zinc-900 text-zinc-300 font-sans px-4 sm:px-6 lg:px-8 py-10 leading-relaxed">
-  <!-- 主体内容开始 -->
-  <main class="max-w-3xl mx-auto space-y-10">
-    <!-- 顶部标题 -->
-    <header class="text-center space-y-3 animate-fadeInUp">
-      <h1 class="text-4xl font-extrabold text-yellow-300">
-        坦克世界俄服汉化安装教程
-      </h1>
-      <p class="text-lg text-yellow-100">
-        支持 Win7/10/11，<span class="text-yellow-300 font-semibold">4,000+ 玩家成功安装</span>
-      </p>
-      <p class="text-sm text-zinc-400">
-        官网地址：
-        <a href="https://tanki.onlyax.com" target="_blank"
-          class="text-yellow-400 underline hover:text-yellow-300 transition">
-          点击跳转
-        </a>
-      </p>
-    </header>
-
-    <!-- 卡片组件 -->
-    <section
-      class="bg-gradient-to-br from-zinc-800 to-zinc-900 border border-zinc-700 ring-1 ring-yellow-700 shadow-lg rounded-xl p-6 space-y-3 animate-fadeInUp">
-      <h2 class="text-xl font-bold text-yellow-300">📦 当前最新汉化版本</h2>
-      <ul class="space-y-1">
-        <li><strong>正式服：</strong><span data-slot="guide-release">v?.?.?.?（YYYY-MM-DD）</span></li>
-        <li><strong>测试服：</strong><span data-slot="guide-test">v?.?.?.?（YYYY-MM-DD）</span></li>
-      </ul>
-    </section>
-
-    <!-- 广告位：顶部横幅 -->
-    <!-- <section class="my-8">
-      <div class="bg-zinc-800/80 rounded-lg p-4 shadow-inner text-center">
-        <p class="text-sm text-zinc-400 mb-3">广告支持本站持续运营</p>
-        <ins class="adsbygoogle"
-          style="display:block; width:100%; height:90px; background-color:rgba(255,255,255,0.05);"
-          aria-label="广告位"></ins>
-      </div>
-    </section> -->
-
-    <section
-      class="bg-gradient-to-br from-zinc-800 to-zinc-900 border border-zinc-700 ring-1 ring-yellow-700 shadow-lg rounded-xl p-6 space-y-3 animate-fadeInUp">
-      <h2 class="text-xl font-bold text-yellow-300">🛠 一键安装中文补丁</h2>
-      <ul class="list-disc list-inside space-y-1">
-        <li>自动识别游戏目录</li>
-        <li>在线下载匹配语言包</li>
-        <li>安全卸载，恢复原始语言</li>
-        <li>完整性校验，杜绝文件损坏</li>
-      </ul>
-    </section>
-
-    <section
-      class="bg-gradient-to-br from-zinc-800 to-zinc-900 border border-zinc-700 ring-1 ring-yellow-700 shadow-lg rounded-xl p-6 space-y-4 animate-fadeInUp">
-      <h2 class="text-xl font-bold text-yellow-300">📡 安装器技术说明</h2>
-      <p class="font-medium">📥 多源下载加速：</p>
-      <ul class="list-disc list-inside pl-5 space-y-1">
-        <li>Cloudflare R2（全球）</li>
-        <li>阿里云 OSS（国内）</li>
-        <li>GitHub Release</li>
-        <li>Gitee Release（备用）</li>
-      </ul>
-      <p>🤖 DeepSeek 模型辅助翻译提升精准度</p>
-      <p>🛠 使用 Python 构建，开源透明</p>
-    </section>
-
-    <section id="faq"
-      class="bg-gradient-to-br from-zinc-800 to-zinc-900 border border-zinc-700 ring-1 ring-yellow-700 shadow-lg rounded-xl p-6 space-y-4 animate-fadeInUp">
-      <h2 class="text-xl font-bold text-yellow-300">❓ 常见问题 FAQ</h2>
-      <div class="space-y-2" id="faq-container">
-        <!-- FAQ 项目 -->
-        <details open class="group border border-zinc-600 rounded-md p-3 hover:border-yellow-600 transition">
-          <summary class="cursor-pointer font-semibold text-yellow-200 group-open:text-yellow-300">1. 下载资源没反应/失败？
-          </summary>
-          <p class="mt-2 text-zinc-300">请尝试关闭 VPN 或代理；如仍无法下载，请切换为阿里云、GitHub 或 Gitee 源。</p>
-        </details>
-
-        <details open class="group border border-zinc-600 rounded-md p-3 hover:border-yellow-600 transition">
-          <summary class="cursor-pointer font-semibold text-yellow-200 group-open:text-yellow-300">2. 文件无法打开/报病毒提示？
-          </summary>
-          <p class="mt-2 text-zinc-300">请关闭 Windows Defender 或添加信任项；如果仍担心安全问题，请直接删除本工具。</p>
-        </details>
-
-        <details open class="group border border-zinc-600 rounded-md p-3 hover:border-yellow-600 transition">
-          <summary class="cursor-pointer font-semibold text-yellow-200 group-open:text-yellow-300">3. 无法复制/报错解密失败？
-          </summary>
-          <p class="mt-2 text-zinc-300">请以管理员身份运行安装器，确保目标文件夹可写且游戏未运行。</p>
-        </details>
-
-        <details open class="group border border-zinc-600 rounded-md p-3 hover:border-yellow-600 transition">
-          <summary class="cursor-pointer font-semibold text-yellow-200 group-open:text-yellow-300">4. 安装后仍是俄文？</summary>
-          <p class="mt-2 text-zinc-300">检查目录是否为指定的客户端，Res_mods 文件夹中 版本文件夹 （如1.35.0.0） 是否存在。</p>
-        </details>
-
-        <details open class="group border border-zinc-600 rounded-md p-3 hover:border-yellow-600 transition">
-          <summary class="cursor-pointer font-semibold text-yellow-200 group-open:text-yellow-300">5. 游戏更新后语言丢失？
-          </summary>
-          <p class="mt-2 text-zinc-300">每次游戏大版本更新后都需重新打补丁，请重新运行安装器。</p>
-        </details>
-
-        <details open class="group border border-zinc-600 rounded-md p-3 hover:border-yellow-600 transition">
-          <summary class="cursor-pointer font-semibold text-yellow-200 group-open:text-yellow-300">6. 安装器无法运行？</summary>
-          <p class="mt-2 text-zinc-300">请确保系统具备 .NET 或 Python 环境，或右键“以管理员身份运行”尝试。</p>
-        </details>
-
-        <details open class="group border border-zinc-600 rounded-md p-3 hover:border-yellow-600 transition">
-          <summary class="cursor-pointer font-semibold text-yellow-200 group-open:text-yellow-300">7. 会被封号吗？</summary>
-          <p class="mt-2 text-zinc-300">不会。本工具仅替换本地语言文件，不含任何 DLL 注入或修改游戏核心内容。</p>
-        </details>
-
-        <details open class="group border border-zinc-600 rounded-md p-3 hover:border-yellow-600 transition">
-          <summary class="cursor-pointer font-semibold text-yellow-200 group-open:text-yellow-300">8. 如何恢复原版语言？
-          </summary>
-          <p class="mt-2 text-zinc-300">运行安装器 → 点击“卸载补丁”按钮即可恢复原始俄文界面。</p>
-        </details>
-
-        <details open class="group border border-zinc-600 rounded-md p-3 hover:border-yellow-600 transition">
-          <summary class="cursor-pointer font-semibold text-yellow-200 group-open:text-yellow-300">9.
-            游戏更新后安装最新版本游戏内仍无法汉化？</summary>
-          <p class="mt-2 text-zinc-300">确保游戏已更新至最新版本，在游戏关闭的情况下运行安装器然后重新启动游戏。</p>
-        </details>
-      </div>
-    </section>
-
-    <section
-      class="bg-gradient-to-br from-zinc-800 to-zinc-900 border border-zinc-700 ring-1 ring-yellow-700 shadow-lg rounded-xl p-6 space-y-3 animate-fadeInUp">
-      <h2 class="text-xl font-bold text-yellow-300">📊 使用反馈与数据</h2>
-      <p>已有 <span class="text-yellow-300 font-bold">4,000+</span> 玩家成功安装汉化补丁，反馈安装流程简便，语言补丁稳定。</p>
-    </section>
-  </main>
-
-  <footer class="text-center mt-10 text-sm text-zinc-500">
-    <!-- 底部广告位 -->
-    <!-- <section class="my-12">
-      <div class="bg-zinc-800/80 rounded-lg p-4 shadow-inner text-center">
-        <p class="text-sm text-zinc-400 mb-3">广告支持本站持续运营</p>
-        <ins class="adsbygoogle"
-          style="display:block; width:100%; height:250px; background-color:rgba(255,255,255,0.05);"
-          aria-label="广告位"></ins>
-      </div>
-    </section> -->
-
-    © 2026 <a href="https://tanki.onlyax.com" target="_blank"
-      class="text-yellow-400 hover:text-yellow-300 underline">tanki.onlyax.com</a> — 汉化工具仅供学习交流 |
-    <a href="/privacy" class="underline text-yellow-400 hover:text-yellow-300">隐私政策</a>
-  </footer>
-
-  <!-- Cookie 提示条，用于告知用户本站使用 Cookie，并提供隐私政策链接 -->
-  <div id="cookie-banner"
-    class="fixed top-0 left-0 right-0 bg-zinc-800 text-zinc-200 px-4 py-3 z-50 flex flex-col sm:flex-row justify-between items-center space-y-2 sm:space-y-0"
-    style="display:none;">
-    <span class="text-sm">我们使用 Cookie 提升浏览体验。继续访问即表示您同意我们的 <a href="/privacy.html"
-        class="underline text-yellow-400 hover:text-yellow-300">隐私政策</a>。</span>
-    <button id="cookie-accept-btn"
-      class="bg-yellow-600 hover:bg-yellow-700 text-white text-sm font-semibold px-3 py-1 rounded">同意</button>
+<body id="top" class="guide">
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Onlyax 汉化下载首页">
+      <svg class="icon emblem" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#emblem"></use></svg>
+      <span>Onlyax</span>
+    </a>
+    <button type="button" class="nav-toggle icon-btn" aria-controls="nav" aria-expanded="false" aria-label="主菜单">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#menu"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#close"></use></svg>
+    </button>
+    <nav id="nav" aria-label="主导航">
+      <a href="/">汉化下载</a>
+      <a href="/guide" class="guide-tab" aria-current="page">安装指南</a>
+      <a href="/information">俄服资讯</a>
+      <a href="/skin">涂装库</a>
+      <button type="button" data-open="calculator" aria-haspopup="dialog">重置计算器</button>
+      <details class="tools">
+        <summary>更多 <svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#chevron"></use></svg></summary>
+        <div class="tools-list">
+          <a href="/#changelog"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#layers"></use></svg>更新日志</a>
+          <a href="/#faq"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#chat"></use></svg>常见问题</a>
+          <a href="https://goover.cn/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#box"></use></svg>妙妙盒下载 <svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#external"></use></svg></a>
+          <a href="https://localizedkorabli.org/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#anchor"></use></svg>战舰汉化 <svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#external"></use></svg></a>
+        </div>
+      </details>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="join" data-open="community" aria-label="玩家交流群" title="玩家交流群"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#chat"></use></svg><span>交流群</span></button>
+      <button type="button" class="back-author" data-open="support" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#heart"></use></svg>支持作者</button>
+    </div>
   </div>
+</header>
+<main id="main">
+<section class="guide-heading">
+  <div class="wrap">
 
-  <script>
-    // Cookie Banner for guide page
-    (function () {
-      const banner = document.getElementById('cookie-banner');
-      const acceptBtn = document.getElementById('cookie-accept-btn');
-      try {
-        if (!localStorage.getItem('cookieAccepted')) {
-          banner.style.display = 'flex';
-        }
-        acceptBtn.addEventListener('click', function () {
-          localStorage.setItem('cookieAccepted', 'true');
-          banner.style.display = 'none';
-        });
-      } catch (e) {
-        acceptBtn.addEventListener('click', function () {
-          banner.style.display = 'none';
-        });
-      }
-    })();
-  </script>
-
-  <script src="static/version.config.js"></script>
-  <script src="static/version.render.js"></script>
+    <h1>汉化安装指南</h1>
+    <p>适用于 RU 正式服和 PT 公共测试服。</p>
+    <div class="support-links">
+      <a class="fill" href="/#download"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#download"></use></svg>下载安装器</a>
+      <a href="https://b23.tv/Bs8i1cP" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#play"></use></svg>视频教程</a>
+    </div>
+  </div>
+</section>
+<section class="resources" aria-labelledby="resource-title" data-versions>
+  <div class="wrap version-bar">
+    <h2 id="resource-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#layers"></use></svg>汉化资源版本</h2>
+    <div class="channels" aria-live="polite" aria-atomic="true">
+      <div class="channel" data-channel="ru">
+        <h3><span class="light"></span>RU 正式服</h3>
+        <strong data-slot="index-release-version">获取中…</strong>
+        <time data-slot="index-release-date"></time>
+      </div>
+      <div class="channel" data-channel="pt">
+        <h3><span class="light"></span>PT 公共测试服</h3>
+        <strong data-slot="index-test-version">获取中…</strong>
+        <time data-slot="index-test-date"></time>
+      </div>
+    </div>
+    <button class="icon-btn refresh" type="button" aria-label="刷新汉化资源版本" title="刷新汉化资源版本" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#refresh"></use></svg></button>
+    <noscript><p>请在安装器中查看资源版本。</p></noscript>
+  </div>
+</section>
+<div class="wrap guide-body">
+  <section class="walkthrough" aria-labelledby="walk-title">
+    <div class="section-head"><h2 id="walk-title">安装步骤</h2></div>
+    <ol>
+      <li id="step-1">
+        <h3>选好安装器，完全退出游戏</h3>
+        <p>Windows 8、10、11 选择常规版，Windows 7 选择 Win7 版。下载后直接运行，在欢迎页点击「下一步」。</p>
+      </li>
+      <li id="step-2">
+        <h3>选择服务器，确认游戏目录</h3>
+        <p>通常选择「RU 正式服」。如果玩的是公共测试服，请切换到「PT 公共测试服」。</p>
+        <p>核对安装器识别的路径。路径不对时，点击「浏览目录」，选择包含 <code>Tanki.exe</code> 的文件夹。</p>
+        <figure>
+          <button type="button" class="screen" data-image="/static/installer-light.png" aria-label="放大查看安装选项截图">
+            <img src="/static/installer-light.png" alt="安装选项中可核对服务器、游戏目录、下载源、汉化版本和扩展" width="1116" height="879">
+            <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#expand"></use></svg></span>
+          </button>
+          <figcaption>安装选项示例。目录和版本以你的电脑显示为准。</figcaption>
+        </figure>
+      </li>
+      <li id="step-3">
+        <h3>检查版本，安装汉化</h3>
+        <p>等待自动匹配汉化版本。出现「可以安装」后，点击「开始安装」。看到完成提示后再启动游戏。</p>
+        <p>坦克学院扩展需要 1.47.0.0 及以上版本。</p>
+      </li>
+    </ol>
+    <div class="section-head" id="help"><h2 id="faq">排查安装问题</h2></div>
+    <div class="faq">
+      <details><summary>安装包打不开或遇到系统拦截怎么办？<svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#chevron"></use></svg></summary><p>请先停止运行，核对下载来源与文件属性中的数字签名。如果签名异常或无法确认，请保留提示截图，联系交流群。</p></details>
+      <details><summary>安装器没有找到游戏目录怎么办？<svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#chevron"></use></svg></summary><p>先启动一次游戏，再完全退出。点击「浏览目录」，选择包含 Tanki.exe 的游戏根目录，同时确认选对了服务器。</p></details>
+      <details><summary>下载慢或没有可用版本怎么办？<svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#chevron"></use></svg></summary><p>如果安装器文件下载中断，请刷新网页后重试。如果已经打开安装器，请点「刷新列表」或切换下载源。游戏刚更新时，适配的汉化包可能还未发布。</p></details>
+      <details><summary>安装时提示文件被占用或写入失败？<svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#chevron"></use></svg></summary><p>完全退出游戏和其他正在安装模组的程序，确认选对游戏目录、有足够的磁盘空间和写入权限，再重新安装。</p></details>
+      <details><summary>安装完成后仍显示俄文？<svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#chevron"></use></svg></summary><p>确认启动的是刚刚安装汉化的客户端。正式服和公共测试服的目录不同，请分别安装。游戏版本更新后，请重新匹配汉化版本。</p></details>
+      <details><summary>如何卸载汉化，恢复俄文？<svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#chevron"></use></svg></summary><p>打开安装器并点击「下一步」，确认服务器和游戏目录，再点击「卸载汉化」。其他客户端、其他版本和自行添加的扩展会保留。</p></details>
+      <details><summary>汉化会改变游戏机制吗？<svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#chevron"></use></svg></summary><p>汉化用于显示中文内容，不调整游戏玩法或战斗数值。是否允许使用第三方资源，请以当前服务器的规则为准。</p></details>
+    </div>
+  </section>
+  <div class="guide-side">
+    <aside class="helpbox">
+      <h2>还需要帮助？</h2>
+      <p>请准备好游戏版本、所选服务器和报错截图，隐去账号等个人信息。</p>
+      <button class="text-action" data-open="community" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#users"></use></svg>加入玩家交流群 <svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#arrow"></use></svg></button>
+    </aside>
+    <aside class="sponsor" aria-label="项目赞助">
+      <div class="aside-label"><span>项目赞助</span><small>广告</small></div>
+      <a id="ad-banner" href="https://item.taobao.com/item.htm?ft=t&amp;id=871605997681" rel="sponsored noopener" target="_blank">
+        <img src="/static/ad_banner.webp" alt="秋风游戏代购，前往淘宝店铺" loading="lazy" width="896" height="250">
+      </a>
+    </aside>
+  </div>
+</div>
+<aside id="cookie-banner" aria-label="Cookie 设置" hidden>
+  <div class="wrap consent">
+    <span>本站使用 Cookie 了解访问情况。<a href="/privacy">隐私政策</a></span>
+    <div><button type="button" data-consent="essential">仅必要</button><button type="button" data-consent="accept">同意</button></div>
+  </div>
+</aside>
+</main>
+<footer class="base">
+  <div class="wrap foot">
+    <div><b>© 2026 Onlyax</b><span>汉化项目仅供学习与交流</span></div>
+    <div><a href="/privacy">隐私政策</a><button type="button" data-settings>Cookie 设置</button><a href="#top">返回顶部 <svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#up"></use></svg></a></div>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script src="/static/main.js?v=2.7-light" defer></script>
+<script src="/static/version.render.js?v=2.7-light" defer></script>
 </body>
-
 </html>

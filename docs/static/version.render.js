@@ -1,89 +1,85 @@
-// static/version.render.js
-(async function () {
-  // 格式化中文日期，例如 "2023-10-05" -> "2023 年 10 月 5 日"
-  function fmtCn(d) {
-    if (!d) return "";
-    var a = d.split("-");
-    if (a.length !== 3) return d;
-    // 使用 +a[1] 和 +a[2] 去除可能的前导零
-    return a[0] + " 年 " + (+a[1]) + " 月 " + (+a[2]) + " 日";
+// The resource feed is independent of installer releases and the download buttons.
+(() => {
+  const box = document.querySelector('[data-versions]');
+  if (!box) return;
+  const refresh = box.querySelector('.refresh');
+  const rows = [...box.querySelectorAll('[data-channel]')];
+  const key = 'tanki.resources.v1';
+
+  function parse(tag) {
+    const parts = /^(ru|pt)-v(\d+(?:\.\d+){1,5})$/i.exec(tag);
+    if (parts) return { env: parts[1].toLowerCase(), numbers: parts[2].split('.').map(Number) };
   }
-
-  // 比较版本号大小
-  function compareVersions(v1, v2) {
-    var p1 = v1.match(/\d+/g) || [];
-    var p2 = v2.match(/\d+/g) || [];
-    var len = Math.max(p1.length, p2.length);
-
-    for (var i = 0; i < len; i++) {
-      var num1 = parseInt(p1[i] || 0, 10);
-      var num2 = parseInt(p2[i] || 0, 10);
-      if (num1 > num2) return 1;
-      if (num1 < num2) return -1;
+  function newer(a, b) {
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const delta = (a[i] || 0) - (b[i] || 0);
+      if (delta) return delta > 0;
     }
-    return 0;
+    return false;
   }
-
-  // 去掉 tag 前缀，保留 v 及之后的数字
-  function formatVersionStr(tag) {
-    if (!tag) return "";
-    return tag.replace(/^[^\-]+-/, '');
-  }
-
-  try {
-    const res = await fetch('https://get-release.onlyax.com/');
-    const data = await res.json();
-
-    let latestRu = null;
-    let latestPt = null;
-
-    data.forEach(function (item) {
-      var tag = item.tag_name;
-      if (!tag) return;
-
-      if (tag.startsWith('ru-')) {
-        if (!latestRu || compareVersions(tag, latestRu.tag_name) > 0) {
-          latestRu = item;
-        }
-      } else if (tag.startsWith('pt-')) {
-        if (!latestPt || compareVersions(tag, latestPt.tag_name) > 0) {
-          latestPt = item;
-        }
-      }
-    });
-
-    // 将解析出的纯净版本号和日期存入配置
-    var cfg = {
-      release: latestRu ? { version: formatVersionStr(latestRu.tag_name), date: latestRu.updateDate || "" } : null,
-      test: latestPt ? { version: formatVersionStr(latestPt.tag_name), date: latestPt.updateDate || "" } : null
-    };
-
-    // 1. 渲染 guide.html (依然保留日期展示逻辑)
-    var gRel = document.querySelector('[data-slot="guide-release"]');
-    if (gRel && cfg.release) {
-      gRel.textContent = cfg.release.version + (cfg.release.date ? "（" + cfg.release.date + "）" : "");
+  function versions(list) {
+    const latest = {};
+    if (!Array.isArray(list)) return latest;
+    for (const item of list) {
+      const ver = parse(item?.tag_name);
+      if (!ver || item.draft) continue;
+      const old = latest[ver.env];
+      if (old && !newer(ver.numbers, old.numbers)) continue;
+      latest[ver.env] = {
+        ...ver, tag: item.tag_name,
+        date: /^\d{4}-\d{2}-\d{2}$/.test(item.updateDate) ? item.updateDate : ''
+      };
     }
-
-    var gTest = document.querySelector('[data-slot="guide-test"]');
-    if (gTest && cfg.test) {
-      gTest.textContent = cfg.test.version + (cfg.test.date ? "（" + cfg.test.date + "）" : "");
-    }
-
-    // 2. 渲染 index.html (UI 已改为徽章样式，此处仅填充版本号)
-    var iRelV = document.querySelector('[data-slot="index-release-version"]');
-    if (iRelV && cfg.release) iRelV.textContent = cfg.release.version;
-
-    var iTestV = document.querySelector('[data-slot="index-test-version"]');
-    if (iTestV && cfg.test) iTestV.textContent = cfg.test.version;
-
-    // (预留) 如果你以后又想在 index.html 某处加回日期，加上对应的 data-slot 即可自动生效
-    var iRelD = document.querySelector('[data-slot="index-release-date"]');
-    if (iRelD && cfg.release) iRelD.textContent = cfg.release.date ? "(" + fmtCn(cfg.release.date) + ")" : "";
-
-    var iTestD = document.querySelector('[data-slot="index-test-date"]');
-    if (iTestD && cfg.test) iTestD.textContent = cfg.test.date ? "(" + fmtCn(cfg.test.date) + ")" : "";
-
-  } catch (error) {
-    console.error("获取版本列表失败:", error);
+    return latest;
   }
+  function readCache() {
+    try { return versions(JSON.parse(localStorage.getItem(key))); }
+    catch { return {}; }
+  }
+  function render(data, state) {
+    for (const el of rows) {
+      const item = data[el.dataset.channel];
+      const time = el.querySelector('time');
+      const isCached = state === 'cached';
+      const label = item ? 'v' + item.numbers.join('.') : state === 'loading' ? '获取中…' : '暂未获取';
+      el.dataset.state = item ? state : 'empty';
+      el.querySelector('strong').textContent = label;
+      time.textContent = item ? (isCached ? '缓存' : item.date.replace(/-/g, '.')) : '';
+      if (item?.date) time.dateTime = item.date;
+      else time.removeAttribute('datetime');
+      time.title = item?.date ? '资源更新于 ' + item.date : '';
+    }
+  }
+  async function update(manual = false) {
+    if (refresh.getAttribute('aria-busy') === 'true') return;
+    refresh.setAttribute('aria-busy', 'true');
+    const signal = new AbortController();
+    const timeout = setTimeout(() => signal.abort(), 6500);
+    try {
+      const response = await fetch('https://get-release.onlyax.com/', { signal: signal.signal, cache: 'no-store', credentials: 'omit' });
+      if (!response.ok) throw Error('Unavailable');
+      const latest = versions(await response.json());
+      if (!Object.keys(latest).length) throw Error('No versions');
+      render(latest, 'online');
+      try {
+        localStorage.setItem(key, JSON.stringify(Object.values(latest).map(x => ({ tag_name: x.tag, updateDate: x.date }))));
+      } catch { /* The live version remains readable without storage. */ }
+      if (manual) window.tankiNotice?.('已刷新汉化资源版本');
+    } catch {
+      render(readCache(), 'cached');
+      if (manual) window.tankiNotice?.('暂时无法获取版本，请稍后重试。仍可下载安装器。');
+    } finally {
+      clearTimeout(timeout);
+      refresh.removeAttribute('aria-busy');
+    }
+  }
+  if (!window.fetch || !window.AbortController) {
+    render(readCache(), 'cached');
+    return;
+  }
+  refresh.hidden = false;
+  refresh.addEventListener('click', () => update(true));
+  const saved = readCache();
+  if (Object.keys(saved).length) render(saved, 'cached');
+  update();
 })();

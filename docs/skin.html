@@ -10,7 +10,7 @@
         content="坦克世界, 坦克世界俄服, World of Tanks, WoT RU, WoT Lesta, 涂装" />
 
     <meta name="author" content="Allen.Xiao; 西包菠萝蜜" />
-    <meta name="robots" content="guide, follow" />
+    <meta name="robots" content="index, follow" />
 
     <!-- 添加 canonical 链接，防止重复内容 -->
     <link rel="canonical" href="https://tanki.onlyax.com/skin" />
@@ -20,25 +20,61 @@
 
     <!-- 移动端优化 -->
     <meta name="mobile-web-app-capable" content="yes" />
-    <link rel="stylesheet" href="skin.min.css">
+    <link rel="stylesheet" href="/skin.min.css">
     <link rel="icon" href="static/app_icon.ico" />
     <link rel="apple-touch-icon" href="static/app_icon.ico" />
+<meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="/static/site.css?v=2.7-light">
+  <link rel="stylesheet" href="/static/hub.css?v=2.7-light">
 </head>
 
-<body>
-    <div class="app-container">
+<body id="top" class="hub skin">
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Onlyax 汉化下载首页">
+      <svg class="icon emblem" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#emblem"></use></svg>
+      <span>Onlyax</span>
+    </a>
+    <button type="button" class="nav-toggle icon-btn" aria-controls="nav" aria-expanded="false" aria-label="主菜单">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#menu"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#close"></use></svg>
+    </button>
+    <nav id="nav" aria-label="主导航">
+      <a href="/">汉化下载</a>
+      <a href="/guide" class="guide-tab">安装指南</a>
+      <a href="/information">俄服资讯</a>
+      <a href="/skin" aria-current="page">涂装库</a>
+      <button type="button" data-open="calculator" aria-haspopup="dialog">重置计算器</button>
+      <details class="tools">
+        <summary>更多 <svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#chevron"></use></svg></summary>
+        <div class="tools-list">
+          <a href="/#changelog"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#layers"></use></svg>更新日志</a>
+          <a href="/#faq"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#chat"></use></svg>常见问题</a>
+          <a href="https://goover.cn/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#box"></use></svg>妙妙盒下载 <svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#external"></use></svg></a>
+          <a href="https://localizedkorabli.org/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#anchor"></use></svg>战舰汉化 <svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#external"></use></svg></a>
+        </div>
+      </details>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="join" data-open="community" aria-label="玩家交流群" title="玩家交流群"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#chat"></use></svg><span>交流群</span></button>
+      <button type="button" class="back-author" data-open="support" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#heart"></use></svg>支持作者</button>
+    </div>
+  </div>
+</header>
+    <script>if (window.self !== window.top) document.body.classList.add("embedded");</script>
+<div class="app-container wrap">
         <header class="header">
-            <div class="brand">
+            <div class="skin-owner">
                 <img src="static/skin_avatar.webp" alt="西包菠萝蜜" class="avatar" />
-                <h1>西包菠萝蜜 · 精选涂装库（适用Lesta）</h1>
+                <div><h1>精选涂装库</h1><p>西包菠萝蜜 · 适用于 Lesta 俄服</p></div>
             </div>
             <div class="header-actions">
-                <button id="umlGuideBtn" class="guide-btn">📚 UML 教程</button>
+                <button id="umlGuideBtn" class="guide-btn">UML 教程</button>
                 <div id="adminBadge" class="admin-badge" style="display: none;">管理员模式</div>
             </div>
         </header>
 
-        <main class="main-content">
+        <main id="main" class="main-content">
             <section id="uploadSection" class="upload-section" style="display: none;">
                 <h2>上传新涂装</h2>
                 <form id="uploadForm" class="upload-form">
@@ -68,8 +104,8 @@
             </section>
 
             <section class="filter-section">
-                <input type="text" id="searchInput" class="search-input" placeholder="搜索车型或风格 (例如: 暴风、3D)..." />
-                <select id="tierFilter" class="tier-select">
+                <input type="text" id="searchInput" aria-label="搜索车型或涂装作者" class="search-input" placeholder="搜索车型或涂装作者" />
+                <select id="tierFilter" aria-label="车辆等级" class="tier-select">
                     <option value="all">所有等级</option>
                     <option value="11">XI 级</option>
                     <option value="10">X 级</option>
@@ -78,15 +114,15 @@
                     <option value="7-">VII 级及以下</option>
                 </select>
 
-                <select id="sortFilter" class="tier-select" style="min-width: 160px;">
-                    <option value="hot">🔥 热门优先 (综合)</option>
-                    <option value="newest">🕒 最新更新 (时间)</option>
-                    <option value="downloads">📈 最多下载 (总榜)</option>
-                    <option value="name">🔤 坦克名称 (A-Z)</option>
+                <select id="sortFilter" aria-label="涂装排序" class="tier-select" style="min-width: 160px;">
+                    <option value="hot">热门优先</option>
+                    <option value="newest">最近更新</option>
+                    <option value="downloads">下载最多</option>
+                    <option value="name">坦克名称</option>
                 </select>
             </section>
 
-            <section id="waterfallGrid" class="waterfall-grid">
+            <section id="waterfallGrid" aria-label="涂装列表" class="waterfall-grid">
             </section>
         </main>
     </div>
@@ -115,7 +151,9 @@
         </div>
     </div>
 
-    <script src="skin.js"></script>
+    <script src="/skin.js?v=2.7-light"></script>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script src="/static/main.js?v=2.7-light" defer></script>
 </body>
 
 </html>

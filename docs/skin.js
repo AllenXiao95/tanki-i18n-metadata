@@ -187,7 +187,7 @@ function fallbackCopyTextToClipboard(text) {
     const textArea = document.createElement("textarea");
     textArea.value = text;
     Object.assign(textArea.style, { top: "0", left: "0", position: "fixed", opacity: "0" });
-    
+
     document.body.appendChild(textArea);
     textArea.focus();
     textArea.select();
@@ -278,7 +278,7 @@ function renderWaterfall(skins) {
     });
 
     skins.forEach((skin, index) => {
-        let coverImg = 'placeholder.jpg';
+        let coverImg = '/static/tank-sketch.webp';
         try {
             const images = JSON.parse(skin.preview_images);
             if (images.length) coverImg = images[0];
@@ -286,7 +286,7 @@ function renderWaterfall(skins) {
 
         const isNew = skin.updated_at || skin.created_at ? new Date(skin.updated_at || skin.created_at).toDateString() === latestDayString : false;
         const safeSkinData = encodeURIComponent(JSON.stringify(skin));
-        
+
         // 判断本地安装状态并分配类名
         const isDownloaded = downloadedSkinIds.has(skin.id);
         const btnClass = isDownloaded ? 'download-btn installed-btn' : 'download-btn';
@@ -295,15 +295,15 @@ function renderWaterfall(skins) {
         card.className = 'skin-card';
         card.innerHTML = `
             <div class="img-wrapper">
-                ${isNew ? `<div class="new-tag">NEW</div>` : ''}
+                ${isNew ? `<div class="new-tag">最新</div>` : ''}
                 ${skin.is_uml_required ? `<div class="uml-tag">UML 必需</div>` : ''}
-                <img src="${coverImg}" loading="lazy" class="cover-img" alt="${skin.tank_model}" onload="this.classList.add('loaded')" onerror="this.src='/fallback.jpg'; this.classList.add('loaded');" />
+                <img src="${coverImg}" loading="lazy" class="cover-img" alt="${skin.tank_model}" onload="this.classList.add('loaded')" onerror="this.onerror=null;this.src='/static/tank-sketch.webp';this.alt='暂无预览图';this.classList.add('loaded','no-preview');" />
             </div>
             <div class="card-info">
                 <h3>${skin.tank_model} <span class="tier-tag">${getRomanTier(skin.tier)}</span></h3>
                 <div class="card-meta">
-                    ${skin.author ? `<span class="author-text">🎨 ${skin.author}</span>` : '<span></span>'}
-                    ${skin.download_count > 0 ? `<span class="download-count">🔥 ${skin.download_count}</span>` : ''}
+                    ${skin.author ? `<span class="author-text">${skin.author}</span>` : '<span></span>'}
+                    ${skin.download_count > 0 ? `<span class="download-count">${skin.download_count} 次</span>` : ''}
                 </div>
                 <button class="${btnClass}" data-id="${skin.id}" ${isDownloaded ? 'disabled' : ''}>
                     ${isDownloaded ? '已安装' : '获取涂装'}
@@ -316,7 +316,10 @@ function renderWaterfall(skins) {
             </div>
         `;
 
-        card.querySelector('.cover-img').addEventListener('click', () => openLightbox(coverImg));
+        const thumb=card.querySelector('.cover-img');
+    thumb.tabIndex=0; thumb.setAttribute('role','button');
+    thumb.addEventListener('click', () => openLightbox(thumb.src));
+    thumb.addEventListener('keydown', e => { if (e.key==='Enter' || e.key===' ') { e.preventDefault(); thumb.click(); } });
         card.querySelector('.download-btn').addEventListener('click', () => handleDownload(skin));
         columns[index % colCount].appendChild(card);
     });
@@ -489,7 +492,7 @@ async function deleteSkin(id) {
             headers: { 'Authorization': encodeURIComponent(adminToken) }
         });
         if (!res.ok) throw new Error('删除失败，请检查 Token');
-        
+
         showToast('🗑️ 涂装已删除');
         fetchSkins();
     } catch (error) {

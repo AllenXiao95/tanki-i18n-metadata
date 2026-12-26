@@ -8,7 +8,7 @@
   <meta name="keywords"
     content="坦克世界, 坦克世界俄服, World of Tanks, WoT RU, WoT Lesta, 最新资讯, 最新, 坦克世界 俄服 资讯, Lesta 服, 俄服 资讯, 坦克世界 俄服 资讯, 资讯, 坦克世界中文资讯, 坦克世界俄服资讯, WoT 俄服 资讯, WoT 俄服 最新资讯, 坦克世界 俄服 资讯, 坦克世界 俄服 资讯, worldoftanks 中文资讯" />
   <meta name="author" content="Allen.Xiao" />
-  <meta name="robots" content="information, follow" />
+  <meta name="robots" content="index, follow" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -244,30 +244,46 @@
       display: none !important;
     }
   </style>
+<meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="/static/site.css?v=2.7-light">
+  <link rel="stylesheet" href="/static/hub.css?v=2.7-light">
 </head>
 
-<body class="h-full selection:bg-brand-400/30 selection:text-white">
+<body id="top" class="hub information">
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Onlyax 汉化下载首页">
+      <svg class="icon emblem" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#emblem"></use></svg>
+      <span>Onlyax</span>
+    </a>
+    <button type="button" class="nav-toggle icon-btn" aria-controls="nav" aria-expanded="false" aria-label="主菜单">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#menu"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#close"></use></svg>
+    </button>
+    <nav id="nav" aria-label="主导航">
+      <a href="/">汉化下载</a>
+      <a href="/guide" class="guide-tab">安装指南</a>
+      <a href="/information" aria-current="page">俄服资讯</a>
+      <a href="/skin">涂装库</a>
+      <button type="button" data-open="calculator" aria-haspopup="dialog">重置计算器</button>
+      <details class="tools">
+        <summary>更多 <svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#chevron"></use></svg></summary>
+        <div class="tools-list">
+          <a href="/#changelog"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#layers"></use></svg>更新日志</a>
+          <a href="/#faq"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#chat"></use></svg>常见问题</a>
+          <a href="https://goover.cn/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#box"></use></svg>妙妙盒下载 <svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#external"></use></svg></a>
+          <a href="https://localizedkorabli.org/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#anchor"></use></svg>战舰汉化 <svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#external"></use></svg></a>
+        </div>
+      </details>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="join" data-open="community" aria-label="玩家交流群" title="玩家交流群"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#chat"></use></svg><span>交流群</span></button>
+      <button type="button" class="back-author" data-open="support" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/tanki-icons.svg#heart"></use></svg>支持作者</button>
+    </div>
+  </div>
+</header>
   <!-- 顶部 -->
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-900/70 border-b border-slate-800/70">
-    <div class="mx-auto max-w-3xl px-4 py-3 flex items-center gap-3">
-      <div
-        class="size-8 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 shadow-glass grid place-content-center">
-        <span class="text-white font-black">i</span>
-      </div>
-      <h1 class="text-lg font-semibold tracking-wide">Tanki在线资讯流</h1>
-      <div class="ml-auto flex items-center gap-2">
-        <!-- 引流到主页按钮 -->
-        <a href="https://tanki.onlyax.com" target="_blank" rel="noopener noreferrer"
-          class="soft-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-slate-700/70 bg-slate-800/60 hover:bg-slate-800 text-slate-200 text-sm transition"
-          title="访问坦克世界汉化主页">
-          <svg class="size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>汉化主页</span>
-        </a>
-        <!-- 主题切换按钮 -->
-        <button id="themeBtn"
+  <section class="feed-tools" aria-label="资讯设置"><div class="feed-title"><h1>俄服资讯</h1><div class="news-controls"><button id="themeBtn"
           class="soft-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-slate-700/70 bg-slate-800/60 hover:bg-slate-800 text-slate-200 text-sm transition"
           title="切换浅色/深色">
           <svg id="themeIcon" class="size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -277,23 +293,15 @@
             <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" />
           </svg>
           <span id="themeText">浅色</span>
-        </button>
-
-        <!-- 想在手机也显示就把 hidden 去掉 -->
-        <button id="refreshBtn"
-          class="soft-btn hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-slate-700/70 bg-slate-800/60 hover:bg-slate-800 text-slate-200 text-sm transition">
+        </button><button id="refreshBtn"
+          class="soft-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-slate-700/70 bg-slate-800/60 hover:bg-slate-800 text-slate-200 text-sm transition">
           <svg class="size-4" viewBox="0 0 24 24" fill="none">
             <path d="M4 4v6h6M20 20v-6h-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
             <path d="M20 8a 8 8 0 0 0-14.9-3M4 16a 8 8 0 0 0 14.9 3" stroke="currentColor" stroke-width="1.5"
               stroke-linecap="round" />
           </svg>
-          手动刷新
-        </button>
-      </div>
-    </div>
-
-    <!-- 新消息 Banner -->
-    <div id="newBanner" class="hidden mx-auto max-w-3xl px-4 pb-3 animate-slide-down">
+          刷新
+        </button></div></div><div id="newBanner" class="hidden mx-auto max-w-3xl px-4 pb-3 animate-slide-down">
       <button
         class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-brand-500/15 hover:bg-brand-500/25 text-brand-200 border border-brand-400/30 hover:border-brand-400/50 transition">
         <span class="size-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -303,13 +311,13 @@
         </svg>
       </button>
     </div>
-  </header>
+  </section>
 
   <!-- 主体 -->
-  <main class="mx-auto max-w-3xl px-4">
+  <main id="main" class="mx-auto max-w-3xl px-4">
     <section id="list" class="flex flex-col gap-4 py-4"></section>
     <div id="sentinel" class="h-10"></div>
-    <div id="loadState" class="flex items-center justify-center gap-2 text-slate-400 text-sm py-8">
+    <div id="loadState" role="status" class="flex items-center justify-center gap-2 text-slate-400 text-sm py-8">
       <svg class="size-4 animate-spin" viewBox="0 0 24 24" fill="none">
         <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".25" stroke-width="3" />
         <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
@@ -318,7 +326,7 @@
     </div>
     <p id="empty" class="hidden text-center text-slate-500 py-12">暂无内容</p>
 
-    <button id="toTop"
+    <button id="toTop" aria-label="返回顶部"
       class="fixed bottom-5 right-5 size-10 rounded-full bg-slate-800/80 hover:bg-slate-800 border border-slate-700 shadow-card grid place-content-center transition opacity-0 pointer-events-none">
       <svg class="size-5" viewBox="0 0 24 24" fill="none">
         <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
@@ -347,7 +355,7 @@
         themeIcon() && (themeIcon().innerHTML = '<path d="M12 4v2m0 12v2m8-8h-2M6 12H4m12.95 5.657l-1.414-1.414M8.464 8.464 7.05 7.05m10.607 0-1.414 1.414M8.464 15.536 7.05 16.95" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>');
       }
     }
-    function initTheme() { applyTheme(getStoredTheme() || getSystemTheme()); }
+    function initTheme() { applyTheme(getStoredTheme() || 'light'); }
     function toggleTheme() { const cur = document.documentElement.getAttribute('data-theme') || 'dark'; const next = cur === 'dark' ? 'light' : 'dark'; applyTheme(next); storeTheme(next); }
     window.addEventListener('DOMContentLoaded', () => { initTheme(); themeBtn()?.addEventListener('click', toggleTheme); });
 
@@ -670,7 +678,7 @@
         list.forEach(it => renderCard(it, { append: true }));
         if (list.length < PAGE_SIZE) { ended = true; loadStateEl.innerHTML = `<span class="text-slate-500 text-sm">没有更多了</span>`; }
       } catch (e) {
-        console.error(e); loadStateEl.innerHTML = `<span class="text-rose-400 text-sm">加载失败，请稍后重试</span>`;
+        console.error(e); loadStateEl.innerHTML = `<span class="text-rose-400 text-sm">资讯暂时加载失败，请点击上方的刷新按钮重试。</span>`;
       } finally { loading = false; }
     }
 
@@ -732,7 +740,7 @@
     }
 
     const io = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) loadMore(); }); }, { root: null, rootMargin: '200px', threshold: 0 });
-    io.observe(sentinelEl);
+
 
     let showTop = false;
     window.addEventListener('scroll', () => {
@@ -747,14 +755,24 @@
 
     // 点击横幅 与 手动刷新 → 刷新最新内容
     document.getElementById('newBanner').addEventListener('click', refreshLatest);
-    document.getElementById('refreshBtn')?.addEventListener('click', refreshLatest);
+    document.getElementById('refreshBtn')?.addEventListener('click', async () => {
+      if (knownIds.size) return refreshLatest();
+      if (loading) return;
+      page = 1; ended = false;
+      loadStateEl.textContent = '加载中…'; loadStateEl.classList.remove('hidden'); $('#empty').classList.add('hidden');
+      await loadInitial();
+      if (knownIds.size && !ended) io.observe(sentinelEl);
+    });
 
     /** ===== 启动 ===== */
     (async () => {
       await loadInitial();
+      if (knownIds.size && !ended) io.observe(sentinelEl);
       setInterval(pollNew, POLL_INTERVAL_MS);
     })();
   </script>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script src="/static/main.js?v=2.7-light" defer></script>
 </body>
 
 </html>

@@ -136,14 +136,14 @@ class ResetCalc extends HTMLElement {
     <!-- 过滤区 -->
     <div class="grid md:grid-cols-4 gap-3">
       <div>
-        <label class="block text-sm text-gray-300 mb-1">系别（国家/阵营）</label>
-        <select class="rc-country w-full bg-gray-800 text-white rounded px-3 py-2">
+        <label for="rc-country" class="block text-sm text-gray-300 mb-1">系别（国家/阵营）</label>
+        <select id="rc-country" class="rc-country w-full bg-gray-800 text-white rounded px-3 py-2">
           <option value="">全部</option>
         </select>
       </div>
       <div>
-        <label class="block text-sm text-gray-300 mb-1">车型</label>
-        <select class="rc-type w-full bg-gray-800 text-white rounded px-3 py-2">
+        <label for="rc-type" class="block text-sm text-gray-300 mb-1">车型</label>
+        <select id="rc-type" class="rc-type w-full bg-gray-800 text-white rounded px-3 py-2">
           <option value="">全部</option>
           <option value="HT">重坦</option>
           <option value="MT">中坦</option>
@@ -153,8 +153,8 @@ class ResetCalc extends HTMLElement {
         </select>
       </div>
       <div class="md:col-span-2">
-        <label class="block text-sm text-gray-300 mb-1">车名（支持模糊匹配）</label>
-        <input class="rc-name w-full bg-gray-800 text-white rounded px-3 py-2" placeholder="输入车名片段…" />
+        <label for="rc-name" class="block text-sm text-gray-300 mb-1">车名（支持模糊匹配）</label>
+        <input id="rc-name" class="rc-name w-full bg-gray-800 text-white rounded px-3 py-2" placeholder="输入车名片段…" />
       </div>
     </div>
 
@@ -164,8 +164,8 @@ class ResetCalc extends HTMLElement {
       <button class="rc-clear bg-gray-600 hover:bg-gray-700 text-white text-sm font-semibold px-3 py-2 rounded">清空筛选</button>
 
       <div class="flex items-center gap-2 ml-0 md:ml-4">
-        <label class="text-sm text-gray-300">排序：</label>
-        <select class="rc-sort w-36 bg-gray-800 text-white rounded px-2 py-2 text-sm">
+        <label for="rc-sort" class="text-sm text-gray-300">排序：</label>
+        <select id="rc-sort" class="rc-sort w-36 bg-gray-800 text-white rounded px-2 py-2 text-sm">
           <option value="none">不排序</option>
           <option value="allExp">总经验</option>
         </select>
@@ -174,11 +174,11 @@ class ResetCalc extends HTMLElement {
         </button>
       </div>
 
-      <span class="rc-count text-sm text-gray-300 ml-auto">—</span>
+      <span role="status" class="rc-count text-sm text-gray-300 ml-auto">—</span>
     </div>
 
     <!-- 表格：外层滚动盒，固定最大高度 -->
-    <div class="overflow-x-auto mt-4 rc-scroller" style="max-height:${this.panelHeight}; overflow:auto;">
+    <div class="overflow-x-auto mt-4 rc-scroller" tabindex="0" role="region" aria-label="各系坦克重置经验表，可横向滚动" style="max-height:${this.panelHeight}; overflow:auto;">
       <table class="min-w-full text-sm text-gray-200 table-fixed border-separate border-spacing-0">
         <colgroup>
           <col style="width:100px" />   <!-- 系别 -->

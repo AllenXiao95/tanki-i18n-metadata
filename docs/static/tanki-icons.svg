@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="emblem" viewBox="0 0 40 40">
+    <rect x="1" y="1" width="38" height="38" rx="10" fill="currentColor"/>
+    <g fill="white" stroke="none">
+      <path d="M7.5 20.5 10 17.2h1.9l2.5-5.1h3v-1.8H21v1.8h1.3l2.6 2.7 8.3-3 .9 2.6-8.3 3 .4.8h3.3l3 2.3z"/>
+      <path fill-rule="evenodd" d="M7.4 22.6h25.2l-3.1 5.2a3.4 3.4 0 0 1-2.9 1.5H13.4a3.4 3.4 0 0 1-2.9-1.5L7.4 22.6zM13 26a1.4 1.4 0 1 0 2.8 0 1.4 1.4 0 0 0-2.8 0zm5.6 0a1.4 1.4 0 1 0 2.8 0 1.4 1.4 0 0 0-2.8 0zm5.6 0a1.4 1.4 0 1 0 2.8 0 1.4 1.4 0 0 0-2.8 0z"/>
+    </g>
+  </symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 4 10 2.7V11H1zm10.5-1.5L23 1v10H11.5zM1 12.5h9v8.7L1 20zm10.5 0H23V23l-11.5-1.6z"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M15.7 4.5a3.5 3.5 0 0 1 0 7M18 14c2.8.6 4 2.4 4 5v1"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2z"/><path d="M7.5 10.5h.1m4.3 0h.1m4.3 0h.1" stroke-width="2.55"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 4h6M4 4v6m16-6h-6m6 0v6M4 20h6m-6 0v-6m16 6h-6m6 0v-6"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 9 15M9 5H4v15h15v-5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5v5c0 5.4 4.5 9.2 8.5 11.5 4-2.3 8.5-6.1 8.5-11.5v-5z"/><path d="m8.3 11.4 2.5 2.5 5-5"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M10 14 14 10M8.2 10l3-3 2.1-2.1a4.3 4.3 0 0 1 6.1 6.1l-2.8 2.8M15.8 14l-3 3-2.1 2.1A4.3 4.3 0 0 1 4.6 13l2.8-2.8"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 4V3H5a2 2 0 0 0-2 2v11h1"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M20.7 9a9 9 0 0 0-15.5-3L3 9m0-5v5h5m-4.7 6a9 9 0 0 0 15.5 3L21 15m0 5v-5h-5"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 3.8 2 4v15c3-.4 7-.4 10 1 3-1.4 7-1.4 10-1V4c-3-.2-7 0-10 2zm0 0v14"/></symbol>
+  <symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10.5h.1m3.9 0h.1m3.9 0h.1M8 14.5h.1m3.9 0h.1m3.9 0V18M8 18h.1m3.9 0h.1"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12l9-5M3 7l9 5m-4.5-7.5 9 5"/></symbol>
+  <symbol id="anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M12 8v13M7 11h10M2 15l3-2m-3 2 1 3m19-3-3-2m3 2-1 3M2 15c5 8 15 8 20 0"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 20V5a1 1 0 0 1 1-1h6l3 3h7a1 1 0 0 1 1 1v2M3 20l3-9h16l-3 9z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.5 12a5.5 5.5 0 0 1 8-7.6l.5.6.5-.6a5.5 5.5 0 0 1 8 7.6z"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M4 20v-3M9 20v-7m5 7V9m5 11V5" stroke-width="3"/></symbol>
+  <symbol id="install-window" viewBox="0 0 96 78">
+    <g stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#ccdeff" stroke="#9bbcf2" d="m7 61 57 9 25-6-52-8z" stroke-width="0"/>
+      <path fill="#9fbffa" stroke="#4775c9" d="M14 14q0-5 5-5h49q5 0 5 5v37q0 4-5 4H19q-5 0-5-4Z"/>
+      <rect x="10" y="13" width="60" height="46" rx="5" fill="#f9fcff" stroke="#164baf"/>
+      <path fill="#2466df" stroke="#164baf" d="M10 25v-7q0-5 5-5h50q5 0 5 5v7Z"/>
+      <path d="M17 19h1m5 0h1m5 0h1" stroke="#fff" stroke-width="2.5"/>
+      <path stroke="#91b4ed" d="M18 33h21M18 39h34M18 45h19"/>
+      <rect x="44" y="46" width="18" height="7" rx="1.5" fill="#205ccc" stroke="none"/>
+      <path d="m53 48 23 4-8 5 10 10-5 5-10-10-5 9Z" fill="#fff" stroke="#173e82"/>
+    </g>
+  </symbol>
+  <symbol id="install-folder" viewBox="0 0 96 78">
+    <path d="m9 64 58 6 22-5-56-6Z" fill="#c8dafa" stroke="none"/>
+    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 57V18q0-5 5-5h17l8 8h27q5 0 5 5v32q0 5-5 5H17q-5 0-5-6Z" fill="#286ce7" stroke="#194baf"/>
+      <path d="M21 53V28q0-4 4-4h40q4 0 4 4v25Z" fill="#d1e5ff" stroke="#174cac"/>
+      <path d="m29 43-1-17 39-8 6 25Z" fill="#fcfdff" stroke="#3260a9"/>
+      <path d="m37 30 17-4" stroke="#93b6ee"/>
+      <path d="M13 59q4 1 5-4l6-22q.7-3 5-3h53q5 0 3.8 5l-7.3 24q-1 4-6 4H18q-5 0-5-4Z" fill="#a3c9ff" stroke="#164baf"/>
+      <path d="M27 34h54" stroke="#e8f4ff" stroke-width="2.4"/>
+      <path d="m60 47 6-6h6l-5.6 6 4.2 6h-6Zm-9 0 5-6h5l-5 6 3 6h-5Z" fill="#205cc2" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="install-check" viewBox="0 0 96 78">
+    <path d="m8 62 52 9 26-7-51-5Z" fill="#c8dafa" stroke="none"/>
+    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#aacaff" stroke="#2259b5" d="M14 26 46 12l32 14v29L46 69 14 55Z"/>
+      <path fill="#609af7" stroke="#2259b5" d="M46 40v29l32-14V26Z"/>
+      <path fill="#eff7ff" stroke="#2259b5" d="M14 26 46 12l32 14-32 14Z"/>
+      <path fill="#4185f0" stroke="#2963c6" d="m25 21 31 14.5v11l10-4.4V31L35 17Z"/>
+      <path d="m22 48 11 5m-11 0 7 3" stroke="#2461c4"/>
+      <circle cx="70" cy="23" r="17" stroke="#14439d" fill="#205fd2"/>
+      <path d="m62 23 5 5 10-11" stroke="#fff" stroke-width="3.5" fill="none"/>
+    </g>
+  </symbol>
+</svg>
